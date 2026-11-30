@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/ferrite-core", "crates/ferrite-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
+
+# Быстрая отладочная сборка, но зависимости оптимизированы (egui в debug очень медленный).
+[profile.dev.package."*"]
+opt-level = 2
+
+# Локальный патч egui_glow 0.29.1: настраиваемая гамма сглаживания шрифта
+# (исправляет "тонкий пиксельный" текст при 100% масштабе экрана). См. patches/egui_glow/src/lib.rs.
+[patch.crates-io]
+egui_glow = { path = "patches/egui_glow" }
+# Патч epaint 0.29.1: внешний растеризатор глифов (DirectWrite с хинтингом) и целые ширины символов.
+epaint = { path = "patches/epaint" }

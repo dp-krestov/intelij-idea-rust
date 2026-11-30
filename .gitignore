@@ -1,0 +1,13 @@
+/target
+**/.ferrite/
+*.class
+.idea/
+.vscode/
+*.exe
+dist/
+
+# Локальные заметки и справочные снимки IntelliJ — не публикуются.
+docs/CONTEXT.md
+docs/WORKLOG.md
+docs/intellij-reference.png
+docs/text-compare.png
